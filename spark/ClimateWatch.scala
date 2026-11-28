@@ -23,11 +23,15 @@ object ClimateWatch {
     monthly.show(36,false)
     monthly.coalesce(1).write.mode("overwrite").option("header","true").csv(outputPath+"/monthly")
     val seasonal = weather.withColumn("season",
-      when(col("month").isin(6,7,8,9),"Monsoon")
-      .when(col("month").isin(6,7,8),"Summer")
-      .when(col("month").isin(12,1,2),"Winter").otherwise("Other"))
-      .groupBy("year","season")
-      .agg(round(avg("mean_temp"),2).as("avg_temperature"),round(sum("precipitation_sum"),2).as("total_precipitation"))
+    when(col("month").isin(6,7,8,9),"Monsoon")
+    .when(col("month").isin(3,4,5),"Summer")
+    .when(col("month").isin(12,1,2),"Winter")
+    .otherwise("Other"))
+    .groupBy("year","season")
+    .agg(
+        round(avg("mean_temp"),2).as("avg_temperature"),
+        round(sum("precipitation_sum"),2).as("total_precipitation")
+    )
     seasonal.show(30,false)
     seasonal.coalesce(1).write.mode("overwrite").option("header","true").csv(outputPath+"/seasonal")
     val baseline = weather.groupBy("year").agg(avg("mean_temp").as("year_mean"))
