@@ -1,6 +1,5 @@
 # ClimateWatch — Weather Pattern Analyzer
-
-Upload the contents of this folder to a GitHub repository. Then go to **Settings → Pages → Deploy from a branch → main → /docs → Save**. Your site will have two pages: `index.html` (analytics dashboard) and `map.html` (dark weather intelligence map).
+Analyze weather data to discover temperature, rainfall and seasonal patterns with visualization
 
 ## Included features
 - Search and add multiple cities.
